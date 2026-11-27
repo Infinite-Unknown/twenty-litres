@@ -1,0 +1,17 @@
+.env
+node_modules/
+dist/
+.cache/
+.DS_Store
+BRIEF.md
+BUILD_LOG.md
+SUBMISSION.md
+SUBMIT_CHECKLIST.md
+POLISH.md
+PROJECT_STORY.md
+PITCH_NOTES.md
+COMPETITORS.md
+assets/MUSIC_LICENSE.md
+video/
+PRODUCT.md
+DESIGN.md

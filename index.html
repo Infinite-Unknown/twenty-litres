@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Twenty Litres - carry your day of water</title>
+    <meta name="description" content="Turn your ordinary day of water use into 20-litre jerrycans and hours of walking, then see how many people in any country still live without a basic drinking water service. SDG 6.1." />
+    <meta name="theme-color" content="#F4EFE6" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#day">Skip to the calculator</a>
+    <header class="top">
+      <a class="mark" href="#day" aria-label="Twenty Litres, top of page">
+        <svg class="mark-can" viewBox="0 0 30 36" aria-hidden="true"><use href="#can-glyph" /></svg>
+        <span>Twenty Litres</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#day">Your day</a>
+        <a href="#who">Who carries water</a>
+        <a href="#method">Method</a>
+      </nav>
+      <span class="sdg" title="UN Sustainable Development Goal 6, target 6.1: safe and affordable drinking water for all">SDG 6.1</span>
+    </header>
+
+    <main>
+      <section id="day" class="day" aria-labelledby="day-title">
+        <div class="intro">
+          <h1 id="day-title" class="rise">How long would your water take to carry?</h1>
+          <p class="lede rise" id="lede">
+            Most of us turn a tap. Set your ordinary day below and carry it instead, one 20-litre can at a time, from a source a walk away.
+          </p>
+        </div>
+
+        <form class="controls rise" id="controls" aria-label="Your day of water use" onsubmit="return false">
+          <div class="peek" aria-hidden="true" id="peek"></div>
+          <fieldset>
+            <legend>Your day</legend>
+            <div class="seg" role="radiogroup" aria-label="Fixtures">
+              <label><input type="radio" name="fixtures" value="standard" checked /><span>Standard fixtures</span></label>
+              <label><input type="radio" name="fixtures" value="saving" /><span>Water-saving fixtures</span></label>
+            </div>
+            <div class="sliders" id="sliders-day"></div>
+          </fieldset>
+          <fieldset>
+            <legend>The walk</legend>
+            <div class="sliders" id="sliders-walk"></div>
+          </fieldset>
+          <button type="button" class="reset" id="reset">Back to the defaults</button>
+        </form>
+
+        <div class="result" id="result">
+          <p class="sentence" id="sentence"></p>
+          <p class="sr-only" id="live" aria-live="polite"></p>
+          <figure class="clock">
+            <svg id="ring" viewBox="0 0 440 440" role="img" aria-labelledby="ring-label">
+              <title id="ring-label">Hours of walking on a 24-hour clock</title>
+            </svg>
+            <figcaption class="clock-cap">
+              <span><i class="key key-carry"></i>Walking with cans</span>
+              <span><i class="key key-over"></i>Past a 16-hour waking day</span>
+              <span><i class="key key-sleep"></i>8 hours of sleep</span>
+            </figcaption>
+          </figure>
+          <div class="cans-wrap">
+            <div class="cans" id="cans" aria-hidden="true"></div>
+            <p class="cans-note" id="cans-note"></p>
+          </div>
+          <p class="turn" id="turn"></p>
+        </div>
+      </section>
+
+      <section id="who" class="who" aria-labelledby="who-title">
+        <div class="who-head">
+          <h2 id="who-title">Who carries water today</h2>
+          <p class="who-sub">
+            Estimates from the WHO/UNICEF Joint Monitoring Programme. A <strong>basic</strong> service is an improved source no more than 30 minutes away, round trip, queue included.
+          </p>
+        </div>
+        <div class="picker" id="picker">
+          <label for="country-input" class="picker-label">Country or region</label>
+          <div class="combo">
+            <svg class="combo-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4 4" /></svg>
+            <input id="country-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="country-list" autocomplete="off" spellcheck="false" />
+            <ul id="country-list" role="listbox" hidden></ul>
+          </div>
+        </div>
+        <div class="who-body" id="who-body"></div>
+      </section>
+
+      <section id="method" class="method" aria-labelledby="method-title">
+        <h2 id="method-title">Method and sources</h2>
+        <div class="method-grid">
+          <div class="method-text">
+            <p>
+              The page is a thought experiment, not a model of any real household. It assumes one person carries one full 20-litre can per round trip, and that a litre of water weighs about a kilogram. A part-full can still costs a whole trip.
+            </p>
+            <p class="formula">
+              litres = shower min &times; flow + flushes &times; flush + tap min &times; flow + loads per week &times; load &divide; 7 + drinking and cooking
+              <br />trips = round up (litres &times; people &divide; 20)
+              <br />hours = trips &times; round-trip minutes &divide; 60
+            </p>
+            <p>
+              Country figures are people using each level of the JMP drinking water ladder in the latest year (2024). Where the JMP publishes no estimate for a level, the page says so instead of showing zero. Totals with a missing level are marked "at least".
+            </p>
+          </div>
+          <div class="table-wrap">
+            <table class="consts">
+              <caption>Constants used</caption>
+              <thead><tr><th scope="col">Item</th><th scope="col">Standard</th><th scope="col">Water-saving</th><th scope="col">Source</th></tr></thead>
+              <tbody id="consts"></tbody>
+            </table>
+          </div>
+        </div>
+        <ul class="sources" id="sources"></ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>
+        Twenty Litres, for UN Sustainable Development Goal 6.1. Water data: WHO/UNICEF JMP (2025), processed by Our World in Data, licensed CC BY-NC-SA 3.0 IGO and CC BY 4.0. Works offline once loaded; nothing you enter leaves your browser.
+      </p>
+    </footer>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="can-glyph" viewBox="0 0 30 36">
+        <path fill="currentColor" fill-rule="evenodd" d="M5.5 8h22A2.5 2.5 0 0 1 30 10.5v22a3.5 3.5 0 0 1-3.5 3.5h-23A3.5 3.5 0 0 1 0 32.5v-21A3.5 3.5 0 0 1 3.5 8H4V4.2C4 3.5 4.5 3 5.2 3h3.6c.7 0 1.2.5 1.2 1.2V8h2V3.5A2.5 2.5 0 0 1 14.5 1h10A2.5 2.5 0 0 1 27 3.5V8h.5M15 3.6h9v4.4h-9z" />
+      </symbol>
+    </svg>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
