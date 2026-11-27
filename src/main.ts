@@ -106,8 +106,9 @@ for (let h = 0; h < 24; h++) {
 }
 const TICK_LABELS: [number, string][] = [[0, '6 am'], [6, 'noon'], [12, '6 pm'], [16, '10 pm'], [20, '2 am']];
 for (const [h, t] of TICK_LABELS) {
-  const [x, y] = polar(h, R + 42);
-  const txt = el('text', { x, y, class: 'tick-label', 'text-anchor': 'middle', 'dominant-baseline': 'middle' });
+  const [x, y] = polar(h, R + 38);
+  const anchor = x > CX + 20 ? 'start' : x < CX - 20 ? 'end' : 'middle';
+  const txt = el('text', { x, y, class: 'tick-label', 'text-anchor': anchor, 'dominant-baseline': 'middle' });
   txt.textContent = t;
 }
 const centre = el('g', { class: 'ring-centre' });
@@ -127,7 +128,9 @@ function drawRing(hours: number, trips: number, rt: number) {
   tip.setAttribute('cy', String(ty));
   tip.classList.toggle('is-over', hours > WAKING_H);
   tip.style.opacity = hours > 0.01 && hours < DAY_H ? '1' : '0';
-  cBig.textContent = hm(hours);
+  const label = hm(hours);
+  cBig.textContent = label;
+  cBig.style.fontSize = label.length > 8 ? '42px' : label.length > 5 ? '50px' : '';
   cBig.classList.toggle('is-over', hours > WAKING_H);
   ring.classList.toggle('is-over', hours > WAKING_H);
   cSub.textContent = hours > DAY_H ? 'more than a day has' : hours > WAKING_H ? 'longer than your waking day' : 'of walking, every day';
@@ -240,7 +243,8 @@ const rows: [string, string, string, string][] = [
 document.getElementById('consts')!.innerHTML = rows
   .map(([item, a, b, src]) => {
     const s = SOURCES[src];
-    return `<tr><th scope="row">${item}</th><td class="num">${a}</td><td class="num">${b || '<span class="dim">same</span>'}</td><td><a href="#src-${src}">${s.short}</a></td></tr>`;
+    const vals = b ? `<td class="num">${a}</td><td class="num">${b}</td>` : `<td class="num" colspan="2">${a}</td>`;
+    return `<tr><th scope="row">${item}</th>${vals}<td><a href="#src-${src}">${s.short}</a></td></tr>`;
   })
   .join('');
 document.getElementById('sources')!.innerHTML = Object.entries(SOURCES)

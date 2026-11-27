@@ -108,7 +108,7 @@ function trend(e: Entity): string {
     if (bb.people !== null && !bb.partial) pts.push([y, bb.people]);
   });
   if (pts.length < 2) return `<p class="trend-empty dim">Not enough complete years to draw a trend.</p>`;
-  const W = 640, H = 200, P = { l: 8, r: 8, t: 28, b: 28 };
+  const W = 640, H = 170, P = { l: 8, r: 8, t: 28, b: 28 };
   const x0 = YEARS[0], x1 = YEARS[YEARS.length - 1];
   const yMax = Math.max(...pts.map((p) => p[1])) * 1.1 || 1;
   const sx = (y: number) => P.l + ((y - x0) / (x1 - x0)) * (W - P.l - P.r);
@@ -191,6 +191,7 @@ export function setupPicker(initial: string, onPick: (name: string) => void) {
 
   input.value = current;
   input.addEventListener('focus', () => input.select());
+  input.addEventListener('click', () => { if (list.hidden) input.select(); });
   input.addEventListener('input', () => filter(input.value));
   input.addEventListener('keydown', (ev) => {
     if (ev.key === 'ArrowDown') {

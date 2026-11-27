@@ -63,7 +63,7 @@ export function carry(d: Day): Carry {
   const perPersonL = parts.shower + parts.toilet + parts.tap + parts.laundry + parts.drinkCook;
   const totalL = perPersonL * d.people;
   const cansExact = totalL / CAN_L;
-  const trips = Math.ceil(cansExact - 1e-9); // one can per trip, a part-full can is still a trip
+  const trips = Math.max(0, Math.ceil(cansExact - 1e-9)); // one can per trip, a part-full can is still a trip
   const hours = (trips * d.roundTripMin) / 60;
   return {
     parts,
