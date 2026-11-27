@@ -102,8 +102,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
     row-gap: var(--s6);
     padding-top: var(--s8);
   }
-  .result { position: sticky; top: 88px; align-self: start; gap: var(--s5); }
-  #ring { width: min(100%, 380px); }
+  .result { position: sticky; top: 88px; align-self: start; }
 }
 
 .controls { display: grid; gap: var(--s5); }
@@ -308,6 +307,18 @@ input[type='range']:focus-visible::-webkit-slider-thumb { outline: 3px solid var
 .sources li:target { background: var(--can-soft); border-radius: 4px; }
 
 .foot { max-width: 1240px; margin: 0 auto; padding: var(--s6) var(--gutter) var(--s8); color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--line); }
+
+/* laptop screens: the pinned result panel and both slider groups fit in 900 px of height */
+@media (min-width: 1000px) {
+  .controls { gap: 20px; }
+  fieldset { gap: 12px; }
+  legend { margin-bottom: 12px; }
+  .sliders { gap: 16px; }
+  .result { padding: 28px 40px; gap: 20px; }
+  .clock { gap: 12px; }
+  #ring { width: min(100%, 350px); }
+  .turn { font-size: 15.5px; padding-top: 16px; }
+}
 
 /* first load */
 .rise { transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out); }
