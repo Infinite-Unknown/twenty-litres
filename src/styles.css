@@ -102,7 +102,8 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
     row-gap: var(--s6);
     padding-top: var(--s8);
   }
-  .result { position: sticky; top: 88px; align-self: start; }
+  .result { position: sticky; top: 88px; align-self: start; gap: var(--s5); }
+  #ring { width: min(100%, 380px); }
 }
 
 .controls { display: grid; gap: var(--s5); }

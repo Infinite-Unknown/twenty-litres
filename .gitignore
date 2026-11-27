@@ -15,3 +15,6 @@ assets/MUSIC_LICENSE.md
 video/
 PRODUCT.md
 DESIGN.md
+*.mp4
+.cache-record.log
+.cache-edit.log
