@@ -18,3 +18,5 @@ DESIGN.md
 *.mp4
 .cache-record.log
 .cache-edit.log
+assets/before/
+assets/after/

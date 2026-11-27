@@ -100,15 +100,16 @@ const carryArc = el('circle', { ...arcAttrs, stroke: 'var(--can)', 'stroke-dasha
 const overArc = el('circle', { ...arcAttrs, stroke: 'var(--over)', 'stroke-dasharray': `0 ${C}`, 'stroke-dashoffset': -(C * WAKING_H) / DAY_H, class: 'arc-over' }, arcs);
 // hour ticks: the day starts at 6 am at the top
 for (let h = 0; h < 24; h++) {
-  const [x1, y1] = polar(h, R + 19);
-  const [x2, y2] = polar(h, R + (h % 6 === 0 ? 27 : 23));
-  el('line', { x1, y1, x2, y2, class: h % 6 === 0 ? 'tick tick-major' : 'tick' });
+  const bed = h === WAKING_H; // the end of the waking day gets its own mark
+  const [x1, y1] = polar(h, R + (bed ? 17 : 19));
+  const [x2, y2] = polar(h, R + (h % 6 === 0 || bed ? 27 : 23));
+  el('line', { x1, y1, x2, y2, class: bed ? 'tick tick-major tick-bed' : h % 6 === 0 ? 'tick tick-major' : 'tick' });
 }
 const TICK_LABELS: [number, string][] = [[0, '6 am'], [6, 'noon'], [12, '6 pm'], [16, '10 pm'], [20, '2 am']];
 for (const [h, t] of TICK_LABELS) {
   const [x, y] = polar(h, R + 38);
   const anchor = x > CX + 20 ? 'start' : x < CX - 20 ? 'end' : 'middle';
-  const txt = el('text', { x, y, class: 'tick-label', 'text-anchor': anchor, 'dominant-baseline': 'middle' });
+  const txt = el('text', { x, y, class: h === WAKING_H ? 'tick-label tick-bed' : 'tick-label', 'text-anchor': anchor, 'dominant-baseline': 'middle' });
   txt.textContent = t;
 }
 const centre = el('g', { class: 'ring-centre' });
@@ -117,6 +118,22 @@ const cSub = el('text', { x: CX, y: CX + 30, 'text-anchor': 'middle', class: 'ri
 const cSub2 = el('text', { x: CX, y: CX + 56, 'text-anchor': 'middle', class: 'ring-sub2' }, centre);
 // an end cap that rides on the tip of the walk
 const tip = el('circle', { r: 6, class: 'ring-tip', cx: CX, cy: CX - R });
+// the signature moment: when the walk runs past the waking day, the overflow flares out once
+const flareG = el('g', { class: 'ring-flare' });
+const flareArc = el('circle', { ...arcAttrs, stroke: 'var(--over)', 'stroke-dashoffset': -(C * WAKING_H) / DAY_H, transform: `rotate(-90 ${CX} ${CX})` }, flareG);
+let landedOver = false;
+function flare(overH: number) {
+  if (reduced() || typeof flareG.animate !== 'function') return;
+  flareArc.setAttribute('stroke-dasharray', `${(C * Math.max(overH, 1.2)) / DAY_H} ${C}`);
+  flareG.animate(
+    [{ opacity: 0.55, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.09)' }],
+    { duration: 720, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+  );
+  cBig.animate(
+    [{ transform: 'scale(1)' }, { transform: 'scale(1.07)', offset: 0.35 }, { transform: 'scale(1)' }],
+    { duration: 520, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+  );
+}
 
 function drawRing(hours: number, trips: number, rt: number) {
   const carryH = Math.min(hours, WAKING_H);
@@ -133,7 +150,7 @@ function drawRing(hours: number, trips: number, rt: number) {
   cBig.style.fontSize = label.length > 8 ? '42px' : label.length > 5 ? '50px' : '';
   cBig.classList.toggle('is-over', hours > WAKING_H);
   ring.classList.toggle('is-over', hours > WAKING_H);
-  cSub.textContent = hours > DAY_H ? 'more than a day has' : hours > WAKING_H ? 'longer than your waking day' : 'of walking, every day';
+  cSub.textContent = hours > DAY_H ? 'more than a whole day' : hours > WAKING_H ? 'longer than your waking day' : 'of walking, every day';
   cSub2.textContent = `${trips} round ${trips === 1 ? 'trip' : 'trips'} of ${rt} min`;
 }
 
@@ -205,6 +222,12 @@ function update(animate = true) {
     shown = { h: from.h + (to.h - from.h) * t, L: from.L + (to.L - from.L) * t, kg: from.kg + (to.kg - from.kg) * t };
     drawRing(shown.h, r.trips, day.roundTripMin);
     writeText(r, shown);
+    if (t === 1) {
+      // the walk has landed: flare once when it first lands past the waking day
+      const over = r.hours > WAKING_H;
+      if (over && !landedOver) flare(Math.min(r.hours - WAKING_H, DAY_H - WAKING_H));
+      landedOver = over;
+    }
   });
   ring.setAttribute('aria-label', `${hm(r.hours)} of walking a day: ${r.trips} round trips of ${day.roundTripMin} minutes.`);
   writeHash({ day });
