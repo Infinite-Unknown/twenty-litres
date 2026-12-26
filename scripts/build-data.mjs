@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
-const csv = readFileSync(resolve(root, 'data-raw/jmp-water.csv'), 'utf8').trim().split('\n');
+const csv = readFileSync(resolve(root, 'data-raw/jmp-water.csv'), 'utf8').trim().split(/\r?\n/);
 const header = csv[0].split(',');
 const col = (name) => header.indexOf(name);
 const LEVELS = ['wat_ns_pop__residence_total', 'wat_unimp_pop__residence_total', 'wat_lim_pop__residence_total', 'wat_bas_pop__residence_total', 'wat_sm_pop__residence_total'];
@@ -40,7 +40,7 @@ for (const line of csv.slice(1)) {
     byName.set(name, e);
   }
   idx.forEach((ci, li) => {
-    const v = f[ci];
+    const v = f[ci]?.trim();
     e.levels[li][year - Y0] = v === '' || v === undefined ? null : Math.round(Number(v));
   });
 }
